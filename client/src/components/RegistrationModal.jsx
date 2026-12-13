@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, Loader2, X } from 'lucide-react';
+import { apiUrl } from '../lib/api.js';
 
 const STREAM_OPTIONS = ['BAF', 'BBI', 'BMS', 'B.COM', 'BSCIT'];
 const CLASS_OPTIONS = ['FY', 'SY', 'TY'];
@@ -57,7 +58,7 @@ export default function RegistrationModal({ event, onClose, onSuccess }) {
 
     setSubmitting(true);
     try {
-      const response = await fetch('/api/registrations', {
+      const response = await fetch(apiUrl('/api/registrations'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
+import { apiUrl } from './lib/api.js';
 import Header from './components/Header.jsx';
 import CulturalBackground from './components/CulturalBackground.jsx';
 import CurtainCeremony from './components/CurtainCeremony.jsx';
@@ -20,7 +21,7 @@ export default function App() {
   const fetchEvents = useCallback(async () => {
     try {
       setLoadError('');
-      const res = await fetch('/api/events');
+      const res = await fetch(apiUrl('/api/events'));
       if (!res.ok) {
         throw new Error('Unable to load events from the server.');
       }
