@@ -8,7 +8,12 @@ import HeroBanner from './components/HeroBanner.jsx';
 import EventCard from './components/EventCard.jsx';
 import ScheduleSection from './components/ScheduleSection.jsx';
 import RegistrationModal from './components/RegistrationModal.jsx';
+import AdminDashboard from './components/AdminDashboard.jsx';
 import Footer from './components/Footer.jsx';
+
+function isAdminPath() {
+  return window.location.pathname.replace(/\/+$/, '') === '/admin';
+}
 
 export default function App() {
   const [events, setEvents] = useState([]);
@@ -16,7 +21,32 @@ export default function App() {
   const [loadError, setLoadError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeEvent, setActiveEvent] = useState(null);
-  const [showCeremony, setShowCeremony] = useState(true);
+  const [isAdminView, setIsAdminView] = useState(() => isAdminPath());
+  const [showCeremony, setShowCeremony] = useState(() => !isAdminPath());
+
+  useEffect(() => {
+    function handlePopState() {
+      const adminActive = isAdminPath();
+      setIsAdminView(adminActive);
+      if (adminActive) setShowCeremony(false);
+    }
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  function openAdminView() {
+    window.history.pushState({}, '', '/admin');
+    setIsAdminView(true);
+    setShowCeremony(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function backToEventsView() {
+    window.history.pushState({}, '', '/');
+    setIsAdminView(false);
+    fetchEvents();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   const fetchEvents = useCallback(async () => {
     try {
@@ -56,94 +86,104 @@ export default function App() {
 
   return (
     <div className="site-shell">
-      <CurtainCeremony
-        isOpen={showCeremony}
-        onComplete={() => setShowCeremony(false)}
-      />
+      {!isAdminView && (
+        <CurtainCeremony
+          isOpen={showCeremony}
+          onComplete={() => setShowCeremony(false)}
+        />
+      )}
       <CulturalBackground />
       <div className="site-content">
         <Header />
 
-      <main>
-        <HeroBanner
-          totalEvents={events.length || 16}
-          totalRegistrations={totalRegistrations}
-          onReplayCeremony={() => setShowCeremony(true)}
-        />
+        <main>
+          {isAdminView ? (
+            <AdminDashboard onBackToSite={backToEventsView} />
+          ) : (
+            <>
+              <HeroBanner
+                totalEvents={events.length || 16}
+                totalRegistrations={totalRegistrations}
+                onReplayCeremony={() => setShowCeremony(true)}
+              />
 
-        <section id="events" className="events-section">
-          <div className="container">
-            <div className="events-toolbar">
-              <div className="events-heading-group">
-                <h2>Anandotsav Competitions</h2>
-                <p>
-                  Select any competition below to view its coordinator and register as a student.
-                </p>
-              </div>
+              <section id="events" className="events-section">
+                <div className="container">
+                  <div className="events-toolbar">
+                    <div className="events-heading-group">
+                      <h2>Anandotsav Competitions</h2>
+                      <p>
+                        Select any competition below to view its coordinator and register as a
+                        student.
+                      </p>
+                    </div>
 
-              <div className="toolbar-controls">
-                <div className="search-box">
-                  <input
-                    type="search"
-                    placeholder="Search event or coordinator..."
-                    aria-label="Search event or coordinator"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                  />
-                  <button
-                    type="button"
-                    className="search-pill-btn"
-                    aria-label="Search"
-                  >
-                    <Search size={16} />
-                  </button>
+                    <div className="toolbar-controls">
+                      <div className="search-box">
+                        <input
+                          type="search"
+                          placeholder="Search event or coordinator..."
+                          aria-label="Search event or coordinator"
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                        />
+                        <button
+                          type="button"
+                          className="search-pill-btn"
+                          aria-label="Search"
+                        >
+                          <Search size={16} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {loading ? (
+                    <div className="status-box">Loading Anandotsav events...</div>
+                  ) : loadError ? (
+                    <div className="status-box">
+                      <p style={{ margin: '0 0 12px', fontWeight: 700, color: '#b4133c' }}>
+                        {loadError}
+                      </p>
+                      <button type="button" className="register-btn" onClick={fetchEvents}>
+                        Retry
+                      </button>
+                    </div>
+                  ) : filteredEvents.length === 0 ? (
+                    <div className="status-box">
+                      No competitions matched &ldquo;{searchQuery}&rdquo;. Try clearing your search
+                      filter.
+                    </div>
+                  ) : (
+                    <div className="events-grid">
+                      {filteredEvents.map((event, index) => (
+                        <EventCard
+                          key={event.id}
+                          event={event}
+                          index={index}
+                          onRegister={(ev) => setActiveEvent(ev)}
+                        />
+                      ))}
+                    </div>
+                  )}
                 </div>
-              </div>
-            </div>
+              </section>
 
-            {loading ? (
-              <div className="status-box">Loading Anandotsav events...</div>
-            ) : loadError ? (
-              <div className="status-box">
-                <p style={{ margin: '0 0 12px', fontWeight: 700, color: '#b4133c' }}>
-                  {loadError}
-                </p>
-                <button type="button" className="register-btn" onClick={fetchEvents}>
-                  Retry
-                </button>
-              </div>
-            ) : filteredEvents.length === 0 ? (
-              <div className="status-box">
-                No competitions matched &ldquo;{searchQuery}&rdquo;. Try clearing your search filter.
-              </div>
-            ) : (
-              <div className="events-grid">
-                {filteredEvents.map((event, index) => (
-                  <EventCard
-                    key={event.id}
-                    event={event}
-                    index={index}
-                    onRegister={(ev) => setActiveEvent(ev)}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
+              <ScheduleSection
+                events={events}
+                onRegister={(ev) => setActiveEvent(ev)}
+              />
+            </>
+          )}
+        </main>
 
-        <ScheduleSection
-          events={events}
-          onRegister={(ev) => setActiveEvent(ev)}
+        <Footer onOpenAdmin={isAdminView ? null : openAdminView} />
+
+        <RegistrationModal
+          event={activeEvent}
+          onClose={() => setActiveEvent(null)}
+          onSuccess={fetchEvents}
         />
-      </main>
-
-      <Footer />
-
-      <RegistrationModal
-        event={activeEvent}
-        onClose={() => setActiveEvent(null)}
-        onSuccess={fetchEvents}
-      />
       </div>
     </div>
   );

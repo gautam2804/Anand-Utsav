@@ -1,3 +1,4 @@
+import { requireCloudflareAdmin } from '../_shared/auth.js';
 import {
   ensureTablesAndSeed,
   jsonResponse,
@@ -99,6 +100,9 @@ export async function onRequestPost({ request, env }) {
 }
 
 export async function onRequestGet({ request, env }) {
+  const auth = await requireCloudflareAdmin(request, env);
+  if (!auth.ok) return auth.response;
+
   let conn;
   try {
     const url = new URL(request.url);

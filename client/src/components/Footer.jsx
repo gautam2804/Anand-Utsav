@@ -1,6 +1,6 @@
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Lock } from 'lucide-react';
 
-export default function Footer() {
+export default function Footer({ onOpenAdmin }) {
   function scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -31,27 +31,37 @@ export default function Footer() {
           <div>
             <h3 className="footer-heading">Fest Leadership</h3>
             <p className="footer-text">
-              Prof. Harshala Likhite (I/C Principal)
-              <br />
-              Prof. Vinayak Joshi (Professor Incharge)
-              <br />
               Dr. Rupesh Dhruvanshi (Conv. Cultural Dept.)
               <br />
               Prof. Sachin Ambegaonkar (Non-Academic Co-ordinator)
+              <br />
+              Prof. Harshala Likhite (I/C Principal)
             </p>
           </div>
         </div>
 
         <div className="footer-bottom">
           <span>Anandotsav 2026–27 • Student Event Registration Portal</span>
-          <button
-            type="button"
-            className="scroll-top-btn"
-            aria-label="Scroll to top"
-            onClick={scrollToTop}
-          >
-            <ArrowUp size={18} />
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            {onOpenAdmin && (
+              <button
+                type="button"
+                className="footer-admin-btn"
+                onClick={onOpenAdmin}
+              >
+                <Lock size={13} />
+                Teacher Login
+              </button>
+            )}
+            <button
+              type="button"
+              className="scroll-top-btn"
+              aria-label="Scroll to top"
+              onClick={scrollToTop}
+            >
+              <ArrowUp size={18} />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

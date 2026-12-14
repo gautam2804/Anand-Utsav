@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { getPool } from '../db/pool.js';
+import { requireExpressAdmin } from './admin.js';
 import {
   generateRegistrationCode,
   validateRegistrationPayload,
@@ -81,7 +82,7 @@ router.post('/', async (req, res, next) => {
  * GET /api/registrations?eventId=...&stream=...
  * Optional lookup endpoint for coordinator/student verification.
  */
-router.get('/', async (req, res, next) => {
+router.get('/', requireExpressAdmin, async (req, res, next) => {
   try {
     const pool = getPool();
     const filters = [];
