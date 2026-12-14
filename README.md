@@ -4,10 +4,11 @@ Official event showcase, 4-day schedule, and student registration portal for **S
 
 ## Project Structure
 - `client/` — React + Vite frontend (`dist/` build output)
-- `functions/` — Cloudflare Pages Functions (`/api/health`, `/api/events`, `/api/registrations`) built with `mysql2` (`nodejs_compat` + `disableEval: true`)
+- `worker/` — Cloudflare Worker entry point (`index.js`) serving `/api/*` and `client/dist` static assets
+- `functions/` — API handlers (`/api/health`, `/api/events`, `/api/registrations`) built with `mysql2` (`nodejs_compat` + `disableEval: true`)
 - `server/` — Express API for local development + SQL schemas (`db/schema.sql` and `db/hostinger_setup.sql`)
 - `shared/` — Shared registration validation and code generation helpers
-- `wrangler.jsonc` — Cloudflare Pages configuration (`pages_build_output_dir: client/dist`, `nodejs_compat`)
+- `wrangler.jsonc` — Cloudflare Workers + Static Assets configuration (`main: worker/index.js`, `assets.directory: ./client/dist`, `nodejs_compat`)
 
 ---
 
