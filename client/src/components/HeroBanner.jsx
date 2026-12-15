@@ -80,7 +80,7 @@ export default function HeroBanner({ totalEvents, totalRegistrations, onReplayCe
                 <a href="#schedule" className="hero-cta-secondary">
                   View 4-Day Schedule
                 </a>
-                {onReplayCeremony && (
+                {/* {onReplayCeremony && (
                   <button
                     type="button"
                     className="hero-cta-ceremony"
@@ -89,7 +89,7 @@ export default function HeroBanner({ totalEvents, totalRegistrations, onReplayCe
                     <Sparkles size={15} />
                     Opening Ceremony
                   </button>
-                )}
+                )} */}
               </div>
             </div>
 

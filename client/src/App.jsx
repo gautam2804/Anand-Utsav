@@ -3,7 +3,7 @@ import { Search } from 'lucide-react';
 import { apiUrl } from './lib/api.js';
 import Header from './components/Header.jsx';
 import CulturalBackground from './components/CulturalBackground.jsx';
-import CurtainCeremony from './components/CurtainCeremony.jsx';
+// import CurtainCeremony from './components/CurtainCeremony.jsx';
 import HeroBanner from './components/HeroBanner.jsx';
 import EventCard from './components/EventCard.jsx';
 import ScheduleSection from './components/ScheduleSection.jsx';
@@ -22,13 +22,14 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeEvent, setActiveEvent] = useState(null);
   const [isAdminView, setIsAdminView] = useState(() => isAdminPath());
-  const [showCeremony, setShowCeremony] = useState(() => !isAdminPath());
+  // Curtain opening ceremony completed; commented out now that registrations are live.
+  // const [showCeremony, setShowCeremony] = useState(() => !isAdminPath());
 
   useEffect(() => {
     function handlePopState() {
       const adminActive = isAdminPath();
       setIsAdminView(adminActive);
-      if (adminActive) setShowCeremony(false);
+      // if (adminActive) setShowCeremony(false);
     }
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -37,7 +38,7 @@ export default function App() {
   function openAdminView() {
     window.history.pushState({}, '', '/admin');
     setIsAdminView(true);
-    setShowCeremony(false);
+    // setShowCeremony(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -86,12 +87,12 @@ export default function App() {
 
   return (
     <div className="site-shell">
-      {!isAdminView && (
+      {/* {!isAdminView && (
         <CurtainCeremony
           isOpen={showCeremony}
           onComplete={() => setShowCeremony(false)}
         />
-      )}
+      )} */}
       <CulturalBackground />
       <div className="site-content">
         <Header />
@@ -104,7 +105,7 @@ export default function App() {
               <HeroBanner
                 totalEvents={events.length || 16}
                 totalRegistrations={totalRegistrations}
-                onReplayCeremony={() => setShowCeremony(true)}
+                // onReplayCeremony={() => setShowCeremony(true)}
               />
 
               <section id="events" className="events-section">
