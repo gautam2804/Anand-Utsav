@@ -9,7 +9,7 @@ export default function GeneralRulesSection() {
           <article className="guideline-card">
             <div className="guideline-kicker">
               <Sparkles size={14} />
-              Theme: {FEST_THEME}
+              {FEST_THEME}
             </div>
             <h2>About Anandotsav</h2>
             <div className="guideline-prose">

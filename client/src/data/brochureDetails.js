@@ -1,12 +1,12 @@
-export const FEST_THEME = 'Kala Carnival';
+export const FEST_THEME = 'Anandotsav 2026–27';
 
 export const ABOUT_ANANDOTSAV = [
   'Anandotsav is a grand celebration of culture, tradition, and togetherness at Sharda Education Society’s Anand Vishwa Gurukul Senior Night College—providing a vibrant platform for students to showcase their talents while connecting with India’s rich cultural heritage.',
-  'Under this year’s theme “Kala Carnival”, the campus comes alive with art, music, dance, styling, culinary creativity, photography, and ramp walk showcases across four festive days.',
+  'During Anandotsav, the campus comes alive with art, music, dance, styling, culinary creativity, photography, and ramp walk showcases across four festive days.',
 ];
 
 export const GENERAL_RULES = [
-  'All participants must perform their task in context related to the theme of Anandotsav, i.e., KALA CARNIVAL.',
+  'All participants must perform their task in alignment with the official Anandotsav guidelines.',
   'Students must be present at the venue right before the allotted time.',
   'All students must wear their valid College ID cards.',
   'The Judges’ decision will be final and binding.',
@@ -37,7 +37,7 @@ export const BROCHURE_EVENT_DETAILS = {
       'The time duration for Face Painting is 1 hour.',
       'A team must have 1 model and 1 artist.',
       'Participants must bring their own materials such as brushes, skin-safe colours, etc.',
-      'Theme-based face painting (Kala Carnival) will be preferred.',
+      'Theme-based face painting will be preferred.',
       'At least 50% of the face should be covered.',
     ],
   },
@@ -48,7 +48,7 @@ export const BROCHURE_EVENT_DETAILS = {
       'Hand-paint a theme-based T-shirt in 1 hour using your own fabric/acrylic paints without tracing or stickers.',
     rules: [
       'The time duration for T-Shirt Painting is 1 hour.',
-      'T-shirt Painting must be theme-based (Kala Carnival) and done directly on a T-shirt.',
+      'T-shirt Painting must be theme-based and done directly on a T-shirt.',
       'Participants must bring their own T-shirt, fabric or acrylic paint, glitters, brushes, mixing plates, pencil, eraser, etc.',
       'Use of ready-made stickers or any other pasted material is strictly prohibited.',
       'Use of mobile phones for reference, tracing, or copying is not allowed.',
@@ -205,11 +205,11 @@ export const BROCHURE_EVENT_DETAILS = {
   },
   'Fashion Show': {
     duration: 'Ramp Walk Showcase',
-    teamRule: 'Kala Carnival Theme',
+    teamRule: 'Individual / Team',
     summary:
-      'Confidence, grace, and poise on the ramp—showcasing posture, steady expression, and Kala Carnival styling.',
+      'Confidence, grace, and poise on the ramp—showcasing posture, steady expression, and creative Anandotsav styling.',
     rules: [
-      'Performances should align with the Anandotsav “Kala Carnival” theme.',
+      'Performances should align with Anandotsav competition guidelines.',
       'Posture: keep your posture straight and shoulders back with your chin up.',
       'Face & Expression: maintain a steady, confident expression while walking the ramp.',
       'Maintain decency and stage discipline as per General Guidelines.',

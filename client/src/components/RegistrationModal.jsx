@@ -322,8 +322,8 @@ export default function RegistrationModal({ event, onClose, onSuccess }) {
                 />
                 <span>
                   I confirm that the details provided are accurate, I will wear my valid College ID
-                  card, and I agree to follow the <strong>Kala Carnival</strong> theme, event rules,
-                  and Judges’ final decision as per the Anandotsav brochure.
+                  card, and I agree to follow the official <strong>Anandotsav 2026–27</strong> rules,
+                  event guidelines, and Judges’ final decision.
                 </span>
               </label>
 

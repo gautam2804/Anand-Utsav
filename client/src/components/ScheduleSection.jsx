@@ -29,7 +29,7 @@ export default function ScheduleSection({ events, onRegister, onViewRules }) {
       <div className="container">
         <div className="schedule-header-row">
           <div>
-            <div className="schedule-kicker">4-Day Cultural Fest Calendar • Kala Carnival</div>
+            <div className="schedule-kicker">4-Day Cultural Fest Calendar • Anandotsav</div>
             <h2>Anandotsav Event Schedule</h2>
             <p className="schedule-sub">
               4-day fest schedule (25, 27, 28 &amp; 29 January 2027) with competition durations,

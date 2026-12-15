@@ -63,7 +63,7 @@ export default function RulesModal({ event, onClose, onProceedRegister }) {
           </ul>
 
           <div className="rules-general-box">
-            <h4>General Guidelines (Kala Carnival)</h4>
+            <h4>General Guidelines (Anandotsav 2026–27)</h4>
             <ul>
               {GENERAL_RULES.map((rule) => (
                 <li key={rule}>{rule}</li>
