@@ -10,14 +10,15 @@ export default function HeroBanner({ totalEvents, totalRegistrations, onReplayCe
             <div className="hero-left-col">
               <div className="hero-pill">
                 <Sparkles size={15} />
-                Annual Cultural Meet • 2026–27
+                Annual Cultural Meet • Kala Carnival 2026–27
               </div>
 
               <h1 className="hero-title">
                 Welcome to <span className="hero-title-accent">Anandotsav</span>
               </h1>
               <p className="hero-college-line">
-                Anand Vishwa Gurukul Senior Night College (Commerce &amp; Science)
+                Anand Vishwa Gurukul Senior Night College (Commerce &amp; Science) • Theme: Kala
+                Carnival
               </p>
 
               <p className="hero-subtitle">

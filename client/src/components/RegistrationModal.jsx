@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Loader2, X } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ChevronUp, Loader2, X } from 'lucide-react';
 import { apiUrl } from '../lib/api.js';
+import { getBrochureDetails } from '../data/brochureDetails.js';
 
 const STREAM_OPTIONS = ['BAF', 'BBI', 'BMS', 'B.COM', 'BSCIT'];
 const CLASS_OPTIONS = ['FY', 'SY', 'TY'];
@@ -21,16 +22,21 @@ export default function RegistrationModal({ event, onClose, onSuccess }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [receipt, setReceipt] = useState(null);
+  const [showRules, setShowRules] = useState(true);
 
   useEffect(() => {
     setForm(INITIAL_FORM);
     setError('');
     setReceipt(null);
+    setShowRules(true);
   }, [event]);
 
   if (!event) return null;
 
-  const isTeamEligible = event.participationType !== 'Solo';
+  const details = getBrochureDetails(event.title);
+  const isTeamEligible =
+    event.participationType !== 'Solo' ||
+    details.teamRule.toLowerCase().includes('model');
 
   function updateField(field, value) {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -103,7 +109,8 @@ export default function RegistrationModal({ event, onClose, onSuccess }) {
         <div className="modal-header">
           <div>
             <div className="modal-kicker">
-              Event #{String(event.eventNumber).padStart(2, '0')} • {event.participationType}
+              Event #{String(event.eventNumber).padStart(2, '0')} • {details.duration} •{' '}
+              {details.teamRule}
             </div>
             <h2 id="registration-modal-title" className="modal-title">
               {event.title}
@@ -159,6 +166,26 @@ export default function RegistrationModal({ event, onClose, onSuccess }) {
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate>
+              {details.rules.length > 0 && (
+                <div className="modal-rules-box">
+                  <button
+                    type="button"
+                    className="modal-rules-toggle"
+                    onClick={() => setShowRules((prev) => !prev)}
+                  >
+                    <span>Official Brochure Rules ({details.rules.length})</span>
+                    {showRules ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                  </button>
+                  {showRules && (
+                    <ul className="modal-rules-list">
+                      {details.rules.map((rule) => (
+                        <li key={rule}>{rule}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+
               <div className="form-grid">
                 <div className="form-field full">
                   <label htmlFor="studentName">
@@ -263,12 +290,12 @@ export default function RegistrationModal({ event, onClose, onSuccess }) {
                 {isTeamEligible && (
                   <div className="form-field full">
                     <label htmlFor="teamMembers">
-                      Partner / Team Members (if applicable for {event.participationType})
+                      Model / Partner / Team Members ({details.teamRule})
                     </label>
                     <input
                       id="teamMembers"
                       type="text"
-                      placeholder="List partner or team member names & classes"
+                      placeholder="List model, partner, or team member names & classes"
                       value={form.teamMembers}
                       onChange={(e) => updateField('teamMembers', e.target.value)}
                     />
@@ -280,7 +307,7 @@ export default function RegistrationModal({ event, onClose, onSuccess }) {
                   <textarea
                     id="notes"
                     rows={2}
-                    placeholder="e.g. Solo song track / prop requirement / query"
+                    placeholder="e.g. Song name / karaoke / prop requirement"
                     value={form.notes}
                     onChange={(e) => updateField('notes', e.target.value)}
                   />
@@ -294,8 +321,9 @@ export default function RegistrationModal({ event, onClose, onSuccess }) {
                   onChange={(e) => updateField('termsAccepted', e.target.checked)}
                 />
                 <span>
-                  I confirm that the details provided above are accurate and agree to abide by the
-                  official Anandotsav 2026–27 competition rules and Cultural Team guidelines.
+                  I confirm that the details provided are accurate, I will wear my valid College ID
+                  card, and I agree to follow the <strong>Kala Carnival</strong> theme, event rules,
+                  and Judges’ final decision as per the Anandotsav brochure.
                 </span>
               </label>
 

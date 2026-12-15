@@ -6,8 +6,10 @@ import CulturalBackground from './components/CulturalBackground.jsx';
 // import CurtainCeremony from './components/CurtainCeremony.jsx';
 import HeroBanner from './components/HeroBanner.jsx';
 import EventCard from './components/EventCard.jsx';
+import GeneralRulesSection from './components/GeneralRulesSection.jsx';
 import ScheduleSection from './components/ScheduleSection.jsx';
 import RegistrationModal from './components/RegistrationModal.jsx';
+import RulesModal from './components/RulesModal.jsx';
 import AdminDashboard from './components/AdminDashboard.jsx';
 import Footer from './components/Footer.jsx';
 
@@ -21,6 +23,7 @@ export default function App() {
   const [loadError, setLoadError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeEvent, setActiveEvent] = useState(null);
+  const [rulesEvent, setRulesEvent] = useState(null);
   const [isAdminView, setIsAdminView] = useState(() => isAdminPath());
   // Curtain opening ceremony completed; commented out now that registrations are live.
   // const [showCeremony, setShowCeremony] = useState(() => !isAdminPath());
@@ -163,6 +166,7 @@ export default function App() {
                           event={event}
                           index={index}
                           onRegister={(ev) => setActiveEvent(ev)}
+                          onViewRules={(ev) => setRulesEvent(ev)}
                         />
                       ))}
                     </div>
@@ -170,15 +174,24 @@ export default function App() {
                 </div>
               </section>
 
+              <GeneralRulesSection />
+
               <ScheduleSection
                 events={events}
                 onRegister={(ev) => setActiveEvent(ev)}
+                onViewRules={(ev) => setRulesEvent(ev)}
               />
             </>
           )}
         </main>
 
         <Footer onOpenAdmin={isAdminView ? null : openAdminView} />
+
+        <RulesModal
+          event={rulesEvent}
+          onClose={() => setRulesEvent(null)}
+          onProceedRegister={(ev) => setActiveEvent(ev)}
+        />
 
         <RegistrationModal
           event={activeEvent}

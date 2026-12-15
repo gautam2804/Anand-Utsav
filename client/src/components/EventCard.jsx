@@ -1,4 +1,5 @@
-import { ArrowRight, UserCheck } from 'lucide-react';
+import { ArrowRight, BookOpen, Clock, UserCheck, Users } from 'lucide-react';
+import { getBrochureDetails } from '../data/brochureDetails.js';
 
 const EVENT_EMOJI_MAP = {
   Rangoli: { emoji: '🌺', bg: 'rgba(253, 52, 110, 0.1)', border: 'rgba(253, 52, 110, 0.24)' },
@@ -25,9 +26,10 @@ const DEFAULT_EMOJI = {
   border: 'rgba(96, 91, 229, 0.24)',
 };
 
-export default function EventCard({ event, index = 0, onRegister }) {
+export default function EventCard({ event, index = 0, onRegister, onViewRules }) {
   const paddedNumber = String(event.eventNumber).padStart(2, '0');
   const visual = EVENT_EMOJI_MAP[event.title] || DEFAULT_EMOJI;
+  const details = getBrochureDetails(event.title);
 
   return (
     <article
@@ -47,10 +49,22 @@ export default function EventCard({ event, index = 0, onRegister }) {
         </div>
 
         <h3 className="event-title">{event.title}</h3>
-        <p className="event-desc">{event.description}</p>
+
+        <div className="event-brochure-meta">
+          <span className="event-meta-chip">
+            <Clock size={12} />
+            {details.duration}
+          </span>
+          <span className="event-meta-chip">
+            <Users size={12} />
+            {details.teamRule}
+          </span>
+        </div>
+
+        <p className="event-desc">{details.summary || event.description}</p>
       </div>
 
-      <div style={{ display: 'grid', gap: '14px' }}>
+      <div style={{ display: 'grid', gap: '12px' }}>
         <div className="coordinator-box">
           <div className="coordinator-icon">
             <UserCheck size={18} />
@@ -65,14 +79,26 @@ export default function EventCard({ event, index = 0, onRegister }) {
           <span className="reg-count-pill">
             {event.registrationCount} {event.registrationCount === 1 ? 'entry' : 'entries'}
           </span>
-          <button
-            type="button"
-            className="register-btn"
-            onClick={() => onRegister(event)}
-          >
-            Register
-            <ArrowRight size={15} className="register-btn-arrow" />
-          </button>
+          <div className="event-card-actions">
+            {onViewRules && (
+              <button
+                type="button"
+                className="event-rules-btn"
+                onClick={() => onViewRules(event)}
+              >
+                <BookOpen size={13} />
+                Rules
+              </button>
+            )}
+            <button
+              type="button"
+              className="register-btn"
+              onClick={() => onRegister(event)}
+            >
+              Register
+              <ArrowRight size={15} className="register-btn-arrow" />
+            </button>
+          </div>
         </div>
       </div>
     </article>

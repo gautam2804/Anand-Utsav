@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { CalendarDays, Clock, UserCheck } from 'lucide-react';
+import { CalendarDays, Clock, Timer, UserCheck } from 'lucide-react';
+import { getBrochureDetails } from '../data/brochureDetails.js';
 
 const DAY_META = [
   { day: 1, label: 'Day 1', date: '25 Jan 2027', dayName: 'Monday', theme: 'Face Painting, T-Shirt Painting & Mehendi' },
@@ -8,7 +9,7 @@ const DAY_META = [
   { day: 4, label: 'Day 4', date: '29 Jan 2027', dayName: 'Friday', theme: 'Treasure Hunt, Duet/Group Dance & Fashion Show' },
 ];
 
-export default function ScheduleSection({ events, onRegister }) {
+export default function ScheduleSection({ events, onRegister, onViewRules }) {
   const [selectedDay, setSelectedDay] = useState('All');
 
   const groupedDays = useMemo(() => {
@@ -28,11 +29,11 @@ export default function ScheduleSection({ events, onRegister }) {
       <div className="container">
         <div className="schedule-header-row">
           <div>
-            <div className="schedule-kicker">4-Day Cultural Fest Calendar</div>
+            <div className="schedule-kicker">4-Day Cultural Fest Calendar • Kala Carnival</div>
             <h2>Anandotsav Event Schedule</h2>
             <p className="schedule-sub">
-              Tentative 4-day schedule (25, 27, 28 &amp; 29 January 2027) — exact event slots and
-              timings will be updated once finalized by the Cultural Team.
+              4-day fest schedule (25, 27, 28 &amp; 29 January 2027) with competition durations,
+              team formats, and assigned coordinators as per the Anandotsav brochure.
             </p>
           </div>
 
@@ -83,16 +84,18 @@ export default function ScheduleSection({ events, onRegister }) {
                 <table className="schedule-table">
                   <thead>
                     <tr>
-                      <th>Event</th>
+                      <th>Event &amp; Format</th>
                       <th>Date &amp; Day</th>
-                      <th>Time</th>
+                      <th>Schedule Slot</th>
+                      <th>Duration</th>
                       <th>Coordinator</th>
-                      <th className="align-right">Action</th>
+                      <th className="align-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {group.items.map((ev) => {
                       const isAllDays = String(ev.festDays || '').includes(',');
+                      const details = getBrochureDetails(ev.title);
                       return (
                         <tr key={`${group.day}-${ev.id}`}>
                           <td>
@@ -102,7 +105,7 @@ export default function ScheduleSection({ events, onRegister }) {
                               </span>
                               <div>
                                 <strong>{ev.title}</strong>
-                                <span className="schedule-type-sub">{ev.participationType}</span>
+                                <span className="schedule-type-sub">{details.teamRule}</span>
                               </div>
                             </div>
                           </td>
@@ -125,18 +128,35 @@ export default function ScheduleSection({ events, onRegister }) {
                           </td>
                           <td>
                             <div className="schedule-cell-inline">
+                              <Timer size={15} />
+                              <span>{details.duration}</span>
+                            </div>
+                          </td>
+                          <td>
+                            <div className="schedule-cell-inline">
                               <UserCheck size={15} />
                               <span>{ev.coordinator}</span>
                             </div>
                           </td>
                           <td className="align-right">
-                            <button
-                              type="button"
-                              className="schedule-reg-btn"
-                              onClick={() => onRegister(ev)}
-                            >
-                              Register
-                            </button>
+                            <div className="schedule-action-group">
+                              {onViewRules && (
+                                <button
+                                  type="button"
+                                  className="schedule-rules-link"
+                                  onClick={() => onViewRules(ev)}
+                                >
+                                  Rules
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                className="schedule-reg-btn"
+                                onClick={() => onRegister(ev)}
+                              >
+                                Register
+                              </button>
+                            </div>
                           </td>
                         </tr>
                       );
